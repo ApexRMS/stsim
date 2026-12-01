@@ -8,7 +8,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Collections.Generic;
 using SyncroSim.Core;
-using SyncroSim.Core.Forms;
 
 namespace SyncroSim.STSim
 {
@@ -107,23 +106,13 @@ namespace SyncroSim.STSim
         {
             if (ChartingUtilities.HasAgeClassUpdateTag(dataSheet.Project))
             {
-                WinFormSession sess = (WinFormSession)dataSheet.Session;
-
-                sess.SetStatusMessageWithEvents("Updating age related data...");
                 dataSheet.Library.Save(store);
-                sess.SetStatusMessageWithEvents(string.Empty);
-
                 Debug.Assert(!ChartingUtilities.HasAgeClassUpdateTag(dataSheet.Project));
             }
 
             if (ChartingUtilities.HasTSTClassUpdateTag(dataSheet.Project))
             {
-                WinFormSession sess = (WinFormSession)dataSheet.Session;
-
-                sess.SetStatusMessageWithEvents("Updating TST related data...");
                 dataSheet.Library.Save(store);
-                sess.SetStatusMessageWithEvents(string.Empty);
-
                 Debug.Assert(!ChartingUtilities.HasTSTClassUpdateTag(dataSheet.Project));
             }
 
